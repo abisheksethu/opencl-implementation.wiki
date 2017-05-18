@@ -1,4 +1,3 @@
-## POCL Device Layer Implementation
 The POCL Device layer should includes the following functionalities: querying devices, managing memories, data transfers and generation of machine codes. 
 
 In this context,  we refer device layer as *[basic device](https://github.com/abisheksethu/opencl-implementation/blob/master/pocl-0.11/lib/CL/devices/basic/basic.c)*.
