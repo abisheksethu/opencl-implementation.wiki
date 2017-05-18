@@ -11,3 +11,6 @@ By default, A device availability is probed through the environmental variable. 
 We can also include multiple accelerators for a particular device type by introducing a sysfs interface to probe from device layer. 
 
 ### *Memory Management:*
+Using clCreateBuffer OpenCL API, read and write mode memory objects can be created for a given size. The current implementation of device layer creates memory object in host, defined in *[pocl_basic_alloc_mem_obj](https://github.com/abisheksethu/opencl-implementation/blob/master/pocl-0.11/lib/CL/devices/basic/basic.c)*.
+
+To create memory object for a accelerator device, pocl_basic_alloc_mem_obj should assign the memory object's mem_ptr as a allocated memory address in the device. These memory objects are used to write and read data in device. The memory management for a new device is dependent on device's memory organisation.
