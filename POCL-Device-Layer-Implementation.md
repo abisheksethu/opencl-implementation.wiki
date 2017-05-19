@@ -1,6 +1,6 @@
 The POCL Device layer should includes the following functionalities: querying devices, managing memories, data transfers and generation of machine codes. 
 
-In this context,  we refer device layer as *[basic device](https://github.com/abisheksethu/opencl-implementation/blob/master/pocl-0.11/lib/CL/devices/basic/basic.c)*.
+In this context,  we refer device layer as *[basic device](https://github.com/abisheksethu/opencl-implementation/blob/master/pocl-0.11/lib/CL/devices/basic/basic.c)*, which is a CPU device layer implementation. This basic device can be customized to create support for new OpenCL standard device.
 
 ### *Device Query:*
 The host app requires the available number of devices and its device pointer for further OpenCL API calls. The *[Initialization function](https://github.com/abisheksethu/opencl-implementation/blob/master/pocl-0.11/lib/CL/devices/devices.c)* for all device types counts the number of available devices using *[pocl_basic_probe()](https://github.com/abisheksethu/opencl-implementation/blob/master/pocl-0.11/lib/CL/devices/basic/basic.c)* function in the device layer implementation.
@@ -23,4 +23,5 @@ In this repository, We use xillybus project for data transfer between PS(Process
 The conversion of kernel source code into machine code consists of the following steps.
 
 * POCL parses the kernel descriptions into LLVM IR using OpenCL C Frontend. This action is invoked inside *[clBuildProgram.c](https://github.com/abisheksethu/opencl-implementation/blob/master/pocl-0.11/lib/CL/clBuildProgram.c)*. The output representation is a description for single work item. 
-* 
+* Based on the targets(SPMD or not), single-work items needs to be converted to work-group function using *[clEnqueueNDRangeKernel](https://github.com/abisheksethu/opencl-implementation/blob/master/pocl-0.11/lib/CL/clEnqueueNDRangeKernel.c)*
+* In Device layer, LLVM IR is converted into machine code. A call is invoked from pocl_basic_compile_submitted_kernels function to *[llvm_codegen](https://github.com/abisheksethu/opencl-implementation/blob/master/pocl-0.11/lib/CL/devices/common.c)* in device layer. llvm_codegen uses the pocl LLVM API calls to convert into native machine code. The LLVM API Calls can be found in *[pocl_llvm_api.c](https://github.com/abisheksethu/opencl-implementation/blob/master/pocl-0.11/lib/CL/pocl_llvm_api.cc)* 
