@@ -18,3 +18,9 @@ To create memory object for a accelerator device, pocl_basic_alloc_mem_obj shoul
 Data transfers are initiated by clEnqueueReadBuffer and clEnqueueWriteBuffer OpenCL APIs. These APIs push the read/write operations to command queue. pocl_basic_read and pocl_basic_write has device level definition in device layer. 
 
 In this repository, We use xillybus project for data transfer between PS(Processing System) to PL(Programmable Logic).
+
+### *Code Generation:*
+The conversion of kernel source code into machine code consists of the following steps.
+
+* POCL parses the kernel descriptions into LLVM IR using OpenCL C Frontend. This action is invoked inside *[clBuildProgram.c](https://github.com/abisheksethu/opencl-implementation/blob/master/pocl-0.11/lib/CL/clBuildProgram.c)*. The output representation is a description for single work item. 
+* 
