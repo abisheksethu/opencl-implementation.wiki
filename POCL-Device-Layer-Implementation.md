@@ -3,14 +3,14 @@ The POCL Device layer should includes the following functionalities: querying de
 In this context,  we refer device layer as *[basic device](https://github.com/abisheksethu/opencl-implementation/blob/master/pocl-0.11/lib/CL/devices/basic/basic.c)*.
 
 ### *Device Query:*
-The host app requires the available number of devices and its device pointer for further OpenCL API calls. The Initialization function for *[devices](https://github.com/abisheksethu/opencl-implementation/blob/master/pocl-0.11/lib/CL/devices/devices.c)* counts the number of available devices using *[pocl_basic_probe()](https://github.com/abisheksethu/opencl-implementation/blob/master/pocl-0.11/lib/CL/devices/basic/basic.c)* function in the device layer implementation.
+The host app requires the available number of devices and its device pointer for further OpenCL API calls. The Initialization function for all *[device types](https://github.com/abisheksethu/opencl-implementation/blob/master/pocl-0.11/lib/CL/devices/devices.c)* counts the number of available devices using *[pocl_basic_probe()](https://github.com/abisheksethu/opencl-implementation/blob/master/pocl-0.11/lib/CL/devices/basic/basic.c)* function in the device layer implementation.
 
-By default, A device availability is probed through the environmental variable. From user space, we can export the available device using POCL_DEVICES with device name. When the probe function of a respective device type matches with the available env device name, then the devices is accounted.
+By default, A device availability is probed through the environmental variable. From user space, we can export the available device using POCL_DEVICES with device name. When the probe function of a respective device type matches with the available env device name, then the devices are accounted.
 
-We can also include multiple accelerators for a particular device type by introducing a sysfs interface to probe from device layer. 
+We can also include multiple accelerators for a particular device type by introducing a sysfs interface, which can be probed from device layer. 
 
 ### *Memory Management:*
-Using clCreateBuffer OpenCL API, read and write mode memory objects can be created for a given size. The current implementation of device layer creates memory object in host, defined in *[pocl_basic_alloc_mem_obj](https://github.com/abisheksethu/opencl-implementation/blob/master/pocl-0.11/lib/CL/devices/basic/basic.c)*.
+Using clCreateBuffer OpenCL API, read and write mode memory objects can be created for a given size. The current implementation of device layer creates memory objects in host, defined in *[pocl_basic_alloc_mem_obj](https://github.com/abisheksethu/opencl-implementation/blob/master/pocl-0.11/lib/CL/devices/basic/basic.c)*.
 
 To create memory object for a accelerator device, pocl_basic_alloc_mem_obj should assign the memory object's mem_ptr as a allocated memory address in the device. These memory objects are used to write and read data in device. The memory management for a new device is dependent on device's memory organisation.
 
