@@ -13,3 +13,8 @@ We can also include multiple accelerators for a particular device type by introd
 Using clCreateBuffer OpenCL API, read and write mode memory objects can be created for a given size. The current implementation of device layer creates memory object in host, defined in *[pocl_basic_alloc_mem_obj](https://github.com/abisheksethu/opencl-implementation/blob/master/pocl-0.11/lib/CL/devices/basic/basic.c)*.
 
 To create memory object for a accelerator device, pocl_basic_alloc_mem_obj should assign the memory object's mem_ptr as a allocated memory address in the device. These memory objects are used to write and read data in device. The memory management for a new device is dependent on device's memory organisation.
+
+### *Data Transfer:*
+Data transfers are initiated by clEnqueueReadBuffer and clEnqueueWriteBuffer OpenCL APIs. These APIs push the read/write operations to command queue. pocl_basic_read and pocl_basic_write has device level definition in device layer. 
+
+In this repository, We use xillybus project for data transfer between PS(Processing System) to PL(Programmable Logic).
