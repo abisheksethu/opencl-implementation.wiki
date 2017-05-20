@@ -27,4 +27,4 @@ The conversion of kernel source code into machine code consists of the following
 * LLVM IR is converted into machine code from device layer using *[llvm_codegen](https://github.com/abisheksethu/opencl-implementation/blob/master/pocl-0.11/lib/CL/devices/common.c)*. llvm_codegen uses the pocl's LLVM APIs to convert work group functions into native machine code. The LLVM API calls can be found in *[pocl_llvm_api.c](https://github.com/abisheksethu/opencl-implementation/blob/master/pocl-0.11/lib/CL/pocl_llvm_api.cc)*. 
 * Allocating memory for kernel in device and writing machine code into device are defined inside *[pocl_basic_run](https://github.com/abisheksethu/opencl-implementation/blob/master/pocl-0.11/lib/CL/devices/basic/basic.c)*.
 
-To support code generation for a new device, we can reuse the OpenCL C Frontend to generate LLVM IR and the device's LLVM backend has to be integrated to llvm_codegen for machine code generation.
+To support code generation for a new device, we can reuse the OpenCL C Frontend to generate LLVM IR and the device's LLVM backend has to be integrated to llvm_codegen.
